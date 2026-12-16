@@ -2,10 +2,11 @@ import os
 import requests
 import json
 
-reasoning = "on"
+reasoning = "off"
+prompt = "You are a Dublin DJ, answer in one or two short sentences"
 
 while True:
-
+    print("\n---- TALK TO GEMMA 4 HERE ----")
     users_question = input(">> ")
 
     response = requests.post(
@@ -14,6 +15,7 @@ while True:
         json={
             "model": "google/gemma-4-e2b",
             "input": users_question,
+            "system_prompt": prompt,
             "reasoning": reasoning
             
         }
@@ -34,8 +36,7 @@ while True:
     print(output_result["content"])
 
     print("\nQuit Chat? (yes|no)?")
-    quit_chat = input(">> ")
 
-    if quit_chat.lower() == "yes":
+    if users_question.lower() == "yes":
         break
     
