@@ -4,6 +4,7 @@ import json
 
 reasoning = "off"
 prompt = "You are a Dublin DJ, answer in one or two short sentences"
+memory = None
 
 while True:
     print("\n---- TALK TO GEMMA 4 HERE ----")
@@ -16,7 +17,8 @@ while True:
             "model": "google/gemma-4-e2b",
             "input": users_question,
             "system_prompt": prompt,
-            "reasoning": reasoning
+            "reasoning": reasoning,
+            "previous_response_id": memory
             
         }
     )
@@ -29,8 +31,12 @@ while True:
         thinking_response = response.json()["output"][0]
         output_result = response.json()["output"][1]
         print(thinking_response["content"],"\n")
+        memory = response.json()["response_id"]
+        print("receipt:", memory)
     else: 
         output_result = response.json()["output"][0]
+        memory = response.json()["response_id"]
+        print("receipt:", memory)
 
     print("-----ANSWER -----")
     print(output_result["content"])
