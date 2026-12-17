@@ -2,6 +2,7 @@ def model_output(response, reasoning):
     output = response.json()["output"]
     memory = response.json()["response_id"]
 
+    print(output)
     # Look at each part, and print it based on its type
     for part in output:
 
@@ -11,6 +12,7 @@ def model_output(response, reasoning):
             print(part["content"])
 
         if part["type"] == "message":
+            answer = part["content"]
             print("")
             print("Charlie:")
             print(part["content"])
@@ -18,4 +20,4 @@ def model_output(response, reasoning):
     print("")
     print("------------------------------")
 
-    return memory
+    return memory, answer
