@@ -13,11 +13,10 @@ def model_output(response, reasoning):
 
         if part["type"] == "message":
             answer = part["content"]
-            print("")
-            print("Charlie:")
-            print(part["content"])
+            
+            
 
-    print("")
+    
     print("------------------------------")
 
     return memory, answer

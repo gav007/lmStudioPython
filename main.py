@@ -48,9 +48,17 @@ while True:
 
     x = re.search(PATTERN, answer)
     if x:
+        tool_response = "The Tool Answered: "
         tool_key = x.group(1)
         run_command = tools[tool_key]["run"]
-        print(run_command())
+        result = run_command()
+        tool_response = tool_response + result +" Now tell the user in a friendly sentence"
+        response = fetch_response(tool_response, prompt, reasoning, memory)
+        memory, answer = model_output(response, reasoning) 
+
+    
+    print(answer)
+    print()
 
 
     # # RUN THE TOOL
